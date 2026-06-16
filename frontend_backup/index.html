@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUMAIN CREATE STUDIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        if (!localStorage.getItem('access_token')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-text-wrapper">
+                    <div class="logo-text">HUMAIN</div>
+                    <div class="logo-subtext">Create Studio</div>
+                </div>
+                <div class="logo-icon" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                </div>
+            </div>
+            
+            <div class="sidebar-nav">
+                <div class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D0F94A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span class="nav-label">Create new</span>
+                </div>
+                <div class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D0F94A" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span class="nav-label">Search</span>
+                </div>
+                <div class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D0F94A" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    <span class="nav-label">Projects</span>
+                </div>
+                <div class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D0F94A" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span class="nav-label">Events & Webinars</span>
+                </div>
+                <div class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D0F94A" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span class="nav-label">Templates</span>
+                </div>
+                <div class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D0F94A" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path></svg>
+                    <span class="nav-label">Design</span>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="nav-item notification">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D0F94A" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span class="nav-label">Notification</span>
+                    <span class="badge-count nav-label">3</span>
+                </div>
+                <div class="sidebar-divider"></div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Max&background=10b981&color=fff" alt="Max" class="avatar">
+                    <div class="user-info nav-label">
+                        <div class="user-name">Max</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Workspace -->
+        <main class="main-content-box">
+            
+            <div id="home-greeting" class="prompt-section-large">
+                <div class="home-greeting">
+                    <h1>Good morning Max! What do you want to create today?</h1>
+                </div>
+            </div>
+
+            <!-- Chat view (hidden by default) -->
+            <div id="chat-view">
+                <div class="chat-history">
+                    <div class="system-message-row">
+                        <div class="system-message-bubble">
+                            Good morning! I'm here to help you create an amazing event or webinar. What type of event would you like to create today?
+                        </div>
+                        <div class="system-avatar">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C5E63D" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                    </div>
+                    <div class="chips-row">
+                        <button class="chip" data-prompt="I want to create a Deck Image for my brand. Help me create a stunning visual presentation image.">Deck Image</button>
+                        <button class="chip" data-prompt="I want to create a Deck Presentation with slides. Help me structure a professional presentation deck.">Deck Presentation</button>
+                        <button class="chip" data-prompt="I want to create an Email Template for a marketing campaign. Help me craft a compelling email layout.">Email Template</button>
+                        <button class="chip" data-prompt="I want to create content for a Networking Event. Help me plan and write for it.">Networking Event</button>
+                        <button class="chip" data-prompt="I want to create content for a Summit event. Help me plan and write for it.">Summit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Prompt Box -->
+            <div class="chat-input-wrapper">
+                <div class="chat-input-container">
+                    <div class="chat-input-area">
+                        <button class="icon-btn-ghost" id="chat-plus-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#009688" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                        
+                        <input type="text" id="prompt" class="prompt-input" placeholder="Describe what you want to create" onclick="activateChat()">
+                        
+                        <div class="chat-input-actions" id="chat-right-actions">
+                            <div class="soft-badge">
+                                <span>GPT-5.5 Instant</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#009688" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            
+                            <button id="generate-btn" class="mic-btn-gradient">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quick-create-section" class="quick-create-section">
+                <div class="qc-header">
+                    <h2>Quick Create</h2>
+                    <a href="#" class="see-all">See all templates <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="grid-card">
+                        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-top">
+                            <div class="card-badge">EVENT</div>
+                            <div class="card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>Tech Conferences</h3>
+                            <p>Learning about all the new discoveries</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-top">
+                            <div class="card-badge">EVENT</div>
+                            <div class="card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>Product Launch</h3>
+                            <p>Find your next big idea</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-top">
+                            <div class="card-badge">WEBINAR</div>
+                            <div class="card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>Training Workshop</h3>
+                            <p>Upskill your craft to become the SME</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-top">
+                            <div class="card-badge">EVENT</div>
+                            <div class="card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>Networking Event</h3>
+                            <p>Grow connections through simple conversations</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1540575339264-569259387a45?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-top">
+                            <div class="card-badge">EVENT</div>
+                            <div class="card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>Summits</h3>
+                            <p>See where vision meets execution</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-top">
+                            <div class="card-badge">WEBINAR</div>
+                            <div class="card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>Bootcamps</h3>
+                            <p>Make your career switch seamless</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Configure marked.js for safe rendering
+        marked.setOptions({
+            breaks: true,
+            gfm: true,
+        });
+
+        function activateChat() {
+            document.body.classList.add('chat-active');
+        }
+
+        const promptInput = document.getElementById('prompt');
+        const generateBtn = document.getElementById('generate-btn');
+        const chatHistory = document.querySelector('.chat-history');
+        let isBusy = false;
+
+        // Chip click handler – fills input and fires the send button
+        document.querySelectorAll('.chip').forEach(btn => {
+            btn.addEventListener('click', function() {
+                activateChat();
+                const chipPrompt = this.dataset.prompt || this.textContent.trim();
+                promptInput.value = chipPrompt;
+                promptInput.dispatchEvent(new Event('input')); // trigger icon swap
+                // small delay so chat-active animation settles
+                setTimeout(() => generateBtn.click(), 150);
+            });
+        });
+        
+        const micIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>`;
+        const arrowIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
+
+        promptInput.addEventListener('input', function() {
+            if (this.value.trim().length > 0) {
+                generateBtn.innerHTML = arrowIcon;
+                generateBtn.classList.add('can-send');
+            } else {
+                generateBtn.innerHTML = micIcon;
+                generateBtn.classList.remove('can-send');
+            }
+        });
+
+        generateBtn.addEventListener('click', async function(e) {
+            if (!generateBtn.classList.contains('can-send') || isBusy) return;
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+
+            const message = promptInput.value.trim();
+            if (!message) return;
+
+            isBusy = true;
+            promptInput.value = '';
+            promptInput.disabled = true;
+            generateBtn.innerHTML = micIcon;
+            generateBtn.classList.remove('can-send');
+
+            appendUserMessage(message);
+
+            // Create the AI bubble with cursor
+            const { id, bubble } = createStreamingBubble();
+
+            let rawMarkdown = '';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                if (!response.ok) throw new Error('API Error ' + response.status);
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop(); // keep incomplete last line
+
+                    for (const line of lines) {
+                        if (!line.startsWith('data: ')) continue;
+                        const payload = line.slice(6).trim();
+                        if (payload === '[DONE]') break;
+                        try {
+                            const obj = JSON.parse(payload);
+                            if (obj.error) throw new Error(obj.error);
+                            if (obj.text) {
+                                rawMarkdown += obj.text;
+                                // Re-render full markdown as we receive more
+                                bubble.innerHTML = marked.parse(rawMarkdown);
+                                scrollToBottom();
+                            }
+                        } catch (_) { /* skip malformed */ }
+                    }
+                }
+
+                // Final clean render + remove cursor
+                bubble.innerHTML = marked.parse(rawMarkdown);
+                bubble.classList.remove('streaming');
+
+            } catch (error) {
+                console.error(error);
+                bubble.innerHTML = '<em>Sorry, there was an error connecting to the AI.</em>';
+                bubble.classList.remove('streaming');
+            } finally {
+                isBusy = false;
+                promptInput.disabled = false;
+                promptInput.focus();
+                scrollToBottom();
+            }
+        });
+
+        promptInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                generateBtn.click();
+            }
+        });
+
+        function appendUserMessage(text) {
+            const row = document.createElement('div');
+            row.className = 'user-message-row';
+            row.innerHTML = `<div class="user-message-bubble">${escapeHtml(text)}</div>`;
+            chatHistory.appendChild(row);
+            scrollToBottom();
+        }
+
+        let messageCounter = 0;
+        function createStreamingBubble() {
+            const id = 'msg-' + messageCounter++;
+            const row = document.createElement('div');
+            row.className = 'system-message-row';
+            row.id = id;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'system-message-bubble streaming';
+            bubble.innerHTML = '<span class="typing-cursor"></span>';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'system-avatar';
+            avatar.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C5E63D" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+
+            row.appendChild(bubble);
+            row.appendChild(avatar);
+            chatHistory.appendChild(row);
+            scrollToBottom();
+            return { id, bubble };
+        }
+
+        function scrollToBottom() {
+            const chatView = document.getElementById('chat-view');
+            chatView.scrollTop = chatView.scrollHeight;
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                 .replace(/&/g, "&amp;")
+                 .replace(/</g, "&lt;")
+                 .replace(/>/g, "&gt;")
+                 .replace(/"/g, "&quot;")
+                 .replace(/'/g, "&#039;");
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
